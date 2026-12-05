@@ -58,8 +58,9 @@
   .top-strip span{opacity:.75}
   .top-strip a{color:var(--rose-soft);border-bottom:1px solid rgba(230,194,199,.4);padding-bottom:1px}
   .top-strip a:hover{color:#fff;border-color:#fff}
-  .ticker{display:flex;gap:32px;overflow:hidden}
-  .ticker-track{display:flex;gap:32px;animation:tick 38s linear infinite}
+  .top-strip>span,.top-strip>a{white-space:nowrap;flex-shrink:0}
+  .ticker{display:flex;gap:32px;overflow:hidden;flex:1;min-width:0;margin:0 28px}
+  .ticker-track{display:flex;gap:32px;flex-shrink:0;white-space:nowrap;animation:tick 38s linear infinite}
   @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
   /* ─── NAV ────────────────────────────────────────────── */
@@ -1030,6 +1031,8 @@
   }
   @media(max-width:640px){
     .top-strip{padding:8px 16px;font-size:10px}
+    .top-strip>span,.top-strip>a{display:none}
+    .ticker{margin:0}
     .nav-grid{padding:14px 16px}
     .brand{font-size:22px}
     .hero{padding:48px 16px 64px}
@@ -1064,12 +1067,12 @@
 
 <!-- TOP STRIP -->
 <div class="top-strip">
-  <span>VOL. 04 · ISSUE 02 · SPRING 2026</span>
+  <span>VOL. 04 · ISSUE 02 · WINTER 2026</span>
   <div class="ticker"><div class="ticker-track">
-    <span>NEW SERIES — HEARTS OF SUGAR SPRINGS 1 — MAY 6</span>
-    <span>FREE READ — A BLOSSOMING LOVE</span>
-    <span>NEW SERIES — HEARTS OF SUGAR SPRINGS 1 — MAY 6</span>
-    <span>FREE READ — A BLOSSOMING LOVE</span>
+    <span>NEW SERIES · HEARTS OF SUGAR SPRINGS · BOOK 1 LIVE ON AMAZON</span>
+    <span>FREE READ · A BLOSSOMING LOVE</span>
+    <span>NEW SERIES · HEARTS OF SUGAR SPRINGS · BOOK 1 LIVE ON AMAZON</span>
+    <span>FREE READ · A BLOSSOMING LOVE</span>
   </div></div>
   <a href="mailto:bj@bjruffin.com">bj@bjruffin.com</a>
 </div>
@@ -1096,7 +1099,7 @@
     </a>
     <div class="nav-right">
       <a href="#newsletter" class="nav-link">Newsletter</a>
-      <a href="https://quiz.bjruffin.com/sf/67cf92ee" class="nav-link">Quiz</a>
+      <a href="https://quiz.bjruffin.com/bj-ruffin-sweet-romance-quiz" class="nav-link">Quiz</a>
       <a href="https://dl.bookfunnel.com/5ak59tk5wf" class="nav-cta">Free Read</a>
     </div>
   </div>
@@ -1152,7 +1155,7 @@
     </div>
     <div>
       <div class="num-val">100<em>%</em></div>
-      <div class="num-label">Sweet &amp; Clean</div>
+      <div class="num-label">Closed-Door Romance</div>
     </div>
     <div>
       <div class="num-val"><em>∞</em></div>
@@ -1173,41 +1176,38 @@
       <div class="release-schedule">
         <div class="schedule-head">
           <h4>Release Schedule</h4>
-          <span>2026 · Six books</span>
+          <span>Six books · Monthly releases</span>
         </div>
         <div class="schedule-list">
           <div class="schedule-item live">
             <div class="si-num">01</div>
-            <div class="si-when">May 6 · Live</div>
+            <div class="si-when">Live on Amazon</div>
           </div>
           <div class="schedule-item">
             <div class="si-num">02</div>
-            <div class="si-when">May 20</div>
+            <div class="si-when">January 2027</div>
           </div>
           <div class="schedule-item">
             <div class="si-num">03</div>
-            <div class="si-when">June 3</div>
+            <div class="si-when">February 2027</div>
           </div>
           <div class="schedule-item">
             <div class="si-num">04</div>
-            <div class="si-when">June 17</div>
+            <div class="si-when">March 2027</div>
           </div>
           <div class="schedule-item">
             <div class="si-num">05</div>
-            <div class="si-when">July 1</div>
+            <div class="si-when">April 2027</div>
           </div>
           <div class="schedule-item">
             <div class="si-num">06</div>
-            <div class="si-when">July 15</div>
+            <div class="si-when">May 2027</div>
           </div>
         </div>
       </div>
 
       <div class="hero-actions">
-        <a href="#TODO-amazon-hoss-book1" class="btn btn-primary"
-           title="TODO: Insert Amazon link for Hearts of Sugar Springs Book 1">Buy on Amazon <span class="arrow">→</span></a>
-        <a href="#TODO-payhip-store" class="btn btn-ghost"
-           title="TODO: Insert Payhip store URL">Buy on Payhip</a>
+        <a href="https://www.amazon.com/author/bjruffinstories" class="btn btn-primary">Buy on Amazon <span class="arrow">→</span></a>
       </div>
     </div>
 
@@ -1217,13 +1217,13 @@
       <!-- Cover wired: hoss-book2.jpg -->
       <div class="book"><img src="/images/covers/hoss-book2.jpg" alt="Hearts of Sugar Springs Book 2" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></div>
       <!-- Cover wired: hoss-book3.jpg -->
-      <div class="book"><img src="/images/covers/hoss-book3.jpg" alt="Hearts of Sugar Springs Book 3" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></div>
+      <div class="book"><img src="/images/covers/hoss-book3-placeholder.svg" alt="Hearts of Sugar Springs, Montana Men Book 3, cover reveal coming soon" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></div>
       <!-- Cover wired: hoss-book4.jpg -->
-      <div class="book"><img src="/images/covers/hoss-book4.jpg" alt="Hearts of Sugar Springs Book 4" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></div>
+      <div class="book"><img src="/images/covers/hoss-book4-placeholder.svg" alt="Hearts of Sugar Springs, Montana Men Book 4, cover reveal coming soon" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></div>
       <!-- Cover wired: hoss-book5.jpg -->
-      <div class="book"><img src="/images/covers/hoss-book5.jpg" alt="Hearts of Sugar Springs Book 5" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></div>
+      <div class="book"><img src="/images/covers/hoss-book5-placeholder.svg" alt="Hearts of Sugar Springs, Montana Men Book 5, cover reveal coming soon" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></div>
       <!-- Cover wired: hoss-book6.jpg -->
-      <div class="book"><img src="/images/covers/hoss-book6.jpg" alt="Hearts of Sugar Springs Book 6" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></div>
+      <div class="book"><img src="/images/covers/hoss-book6-placeholder.svg" alt="Hearts of Sugar Springs, Montana Men Book 6, cover reveal coming soon" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></div>
     </div>
   </div>
 </section>
@@ -1233,7 +1233,7 @@
   <div class="quiz-band-inner">
     <div class="quiz-eyebrow">Reader Path · 60 Seconds</div>
     <h3>Find your <em>perfect</em> sweet romance — answer five small questions, meet your next great love story.</h3>
-    <a href="https://quiz.bjruffin.com/sf/67cf92ee" class="btn-quiz">Take the Quiz <span>→</span></a>
+    <a href="https://quiz.bjruffin.com/bj-ruffin-sweet-romance-quiz" class="btn-quiz">Take the Quiz <span>→</span></a>
   </div>
 </section>
 
@@ -1285,7 +1285,7 @@
         <h3>Blooming where<br><em>you're planted.</em></h3>
         <p>Petals, passion projects, and the kind of love that grows when you least expect it.</p>
         <div class="world-foot">
-          <a href="https://dl.bookfunnel.com/5ak59tk5wf">Free Read · New Series Jan 2027 →</a>
+          <a href="https://dl.bookfunnel.com/5ak59tk5wf">Free Read · New Series Spring 2027 →</a>
           <span class="count">01 Book</span>
         </div>
       </div>
@@ -1308,35 +1308,33 @@
         <p>Six books. One unforgettable family. A love story worth every page. Warm, hopeful, clean romance — start with Book One.</p>
         <div class="row-actions">
           <a href="https://www.amazon.com/author/bjruffinstories" class="btn btn-primary">View on Amazon <span class="arrow">→</span></a>
-          <a href="#TODO-payhip-store" title="TODO: Insert Payhip store URL" class="btn btn-ghost">View on Payhip</a>
         </div>
       </div>
     </div>
 
     <div class="also-books">
       <!-- TODO: Replace cover with <img src="/images/covers/ll-book1.jpg" alt="Love and Legacy: Saving Maple Grove Inn Book 1" loading="lazy"> -->
-      <a href="#TODO-amazon-ll-book1" title="TODO: Insert Amazon link for L&amp;L Book 1" class="ab"><div class="ab-cover"><img src="/images/covers/ll-book1.jpg" alt="Love and Legacy Book 1" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></div><div class="ab-meta">Book 01</div><div class="ab-title">The Inn at Maple Grove</div></a>
+      <a href="https://www.amazon.com/author/bjruffinstories" title="TODO: Insert Amazon link for L&amp;L Book 1" class="ab"><div class="ab-cover"><img src="/images/covers/ll-book1.jpg" alt="Love and Legacy Book 1" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></div><div class="ab-meta">Book 01</div><div class="ab-title">The Inn at Maple Grove</div></a>
       <!-- TODO: Replace cover with <img src="/images/covers/ll-book2.jpg" alt="Love and Legacy Book 2" loading="lazy"> -->
-      <a href="#TODO-amazon-ll-book2" title="TODO: Insert Amazon link for L&amp;L Book 2" class="ab"><div class="ab-cover"><img src="/images/covers/ll-book2.jpg" alt="Love and Legacy Book 2" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></div><div class="ab-meta">Book 02</div><div class="ab-title">Something Worth Staying For</div></a>
+      <a href="https://www.amazon.com/author/bjruffinstories" title="TODO: Insert Amazon link for L&amp;L Book 2" class="ab"><div class="ab-cover"><img src="/images/covers/ll-book2.jpg" alt="Love and Legacy Book 2" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></div><div class="ab-meta">Book 02</div><div class="ab-title">Something Worth Staying For</div></a>
       <!-- TODO: Replace cover with <img src="/images/covers/ll-book3.jpg" alt="Love and Legacy Book 3" loading="lazy"> -->
       <a href="https://www.amazon.com/Love-Legacy-Saving-Maple-Grove-ebook/dp/B0D5BV4Z7W/" class="ab"><div class="ab-cover"><img src="/images/covers/ll-book3.jpg" alt="Love and Legacy Book 3" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></div><div class="ab-meta">Book 03</div><div class="ab-title">Between Us and the Truth</div></a>
       <!-- TODO: Replace cover with <img src="/images/covers/ll-book4.jpg" alt="Love and Legacy Book 4" loading="lazy"> -->
-      <a href="#TODO-amazon-ll-book4" title="TODO: Insert Amazon link for L&amp;L Book 4" class="ab"><div class="ab-cover"><img src="/images/covers/ll-book4.jpg" alt="Love and Legacy Book 4" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></div><div class="ab-meta">Book 04</div><div class="ab-title">Hold On</div></a>
+      <a href="https://www.amazon.com/author/bjruffinstories" title="TODO: Insert Amazon link for L&amp;L Book 4" class="ab"><div class="ab-cover"><img src="/images/covers/ll-book4.jpg" alt="Love and Legacy Book 4" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></div><div class="ab-meta">Book 04</div><div class="ab-title">Hold On</div></a>
       <!-- TODO: Replace cover with <img src="/images/covers/ll-book5.jpg" alt="Love and Legacy Book 5" loading="lazy"> -->
-      <a href="#TODO-amazon-ll-book5" title="TODO: Insert Amazon link for L&amp;L Book 5" class="ab"><div class="ab-cover"><img src="/images/covers/ll-book5.jpg" alt="Love and Legacy Book 5" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></div><div class="ab-meta">Book 05</div><div class="ab-title">After the Fire</div></a>
+      <a href="https://www.amazon.com/author/bjruffinstories" title="TODO: Insert Amazon link for L&amp;L Book 5" class="ab"><div class="ab-cover"><img src="/images/covers/ll-book5.jpg" alt="Love and Legacy Book 5" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></div><div class="ab-meta">Book 05</div><div class="ab-title">After the Fire</div></a>
       <!-- TODO: Replace cover with <img src="/images/covers/ll-book6.jpg" alt="Love and Legacy Book 6" loading="lazy"> -->
-      <a href="#TODO-amazon-ll-book6" title="TODO: Insert Amazon link for L&amp;L Book 6" class="ab"><div class="ab-cover"><img src="/images/covers/ll-book6.jpg" alt="Love and Legacy Book 6" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></div><div class="ab-meta">Book 06</div><div class="ab-title">Maple in Bloom</div></a>
+      <a href="https://www.amazon.com/author/bjruffinstories" title="TODO: Insert Amazon link for L&amp;L Book 6" class="ab"><div class="ab-cover"><img src="/images/covers/ll-book6.jpg" alt="Love and Legacy Book 6" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></div><div class="ab-meta">Book 06</div><div class="ab-title">Maple in Bloom</div></a>
     </div>
 
     <div class="boxset">
       <div class="boxset-art">L&amp;L</div>
       <div>
         <h4>Love &amp; Legacy — Complete Box Set</h4>
-        <p>All six books · The complete saga · Ebook &amp; audio</p>
+        <p>All six books · The complete saga · Ebook · Audio coming January 2027</p>
       </div>
       <div class="boxset-actions">
         <a href="https://www.amazon.com/author/bjruffinstories" class="btn btn-primary">Amazon</a>
-        <a href="#TODO-payhip-store" title="TODO: Insert Payhip store URL" class="btn btn-ghost">Payhip</a>
       </div>
     </div>
   </div>
@@ -1440,9 +1438,8 @@
       <h5>Shop</h5>
       <ul>
         <li><a href="https://www.amazon.com/author/bjruffinstories">Amazon Store</a></li>
-        <li><a href="#TODO-payhip-store" title="TODO: Insert Payhip store URL">Payhip Store</a></li>
         <li><a href="https://dl.bookfunnel.com/5ak59tk5wf">Free Read</a></li>
-        <li><a href="https://quiz.bjruffin.com/sf/67cf92ee">Take the Quiz</a></li>
+        <li><a href="https://quiz.bjruffin.com/bj-ruffin-sweet-romance-quiz">Take the Quiz</a></li>
       </ul>
     </div>
     <div class="foot-col">
