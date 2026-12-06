@@ -152,7 +152,7 @@
     line-height:.94;
     letter-spacing:-.025em;
     color:var(--ink);
-    font-variation-settings:"opsz" 144;
+    font-variation-settings:"opsz" 72;
   }
   h1.hero-title em{
     font-style:italic;
@@ -299,7 +299,7 @@
     font-size:36px;
     font-weight:300;
     color:var(--plum);
-    font-variation-settings:"opsz" 144;
+    font-variation-settings:"opsz" 72;
     letter-spacing:-.02em;
   }
   .num-val em{font-style:italic;color:var(--rose)}
@@ -345,7 +345,7 @@
     letter-spacing:-.02em;
     color:var(--ink);
     margin-bottom:16px;
-    font-variation-settings:"opsz" 144;
+    font-variation-settings:"opsz" 72;
   }
   .feature h2 em{
     font-style:italic;color:var(--plum);font-weight:400;
@@ -540,7 +540,7 @@
     line-height:.95;
     letter-spacing:-.02em;
     color:var(--ink);
-    font-variation-settings:"opsz" 144;
+    font-variation-settings:"opsz" 72;
   }
   .worlds-head h2 em{font-style:italic;color:var(--plum);font-weight:400}
   .worlds-head p{
@@ -600,7 +600,7 @@
     letter-spacing:-.01em;
     margin:18px 0 14px;
     max-width:90%;
-    font-variation-settings:"opsz" 144;
+    font-variation-settings:"opsz" 72;
   }
   .world h3 em{font-style:italic}
   .world p{
@@ -661,7 +661,7 @@
     line-height:1;
     letter-spacing:-.02em;
     color:var(--ink);
-    font-variation-settings:"opsz" 144;
+    font-variation-settings:"opsz" 72;
     margin-bottom:8px;
   }
   .also-head h2 em{font-style:italic;color:var(--plum);font-weight:400}
@@ -843,7 +843,7 @@
     letter-spacing:-.01em;
     margin-bottom:16px;
     position:relative;z-index:2;
-    font-variation-settings:"opsz" 144;
+    font-variation-settings:"opsz" 72;
   }
   .cap-free h3{color:var(--paper)}
   .cap h3 em{font-style:italic}
@@ -947,7 +947,7 @@
     font-weight:300;
     color:var(--paper);
     margin-bottom:8px;
-    font-variation-settings:"opsz" 144;
+    font-variation-settings:"opsz" 72;
   }
   .foot-brand small{
     display:block;
