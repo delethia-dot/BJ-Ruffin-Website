@@ -431,11 +431,11 @@
   /* Book stack */
   .book-stack{
     position:relative;
-    aspect-ratio:5/4;
+    aspect-ratio:5/3.6;
     display:flex;
     align-items:flex-end;
     justify-content:center;
-    padding:20px;
+    padding:20px 0;
   }
   .book-stack .book{
     position:relative;
@@ -455,12 +455,13 @@
     margin-left:-3%;
   }
   .book-stack .book:first-child{margin-left:0}
-  .book-stack .book:nth-child(1){transform:rotate(-10deg) translateY(28px);background:linear-gradient(160deg,#E6C2C7,#C58892);z-index:1}
-  .book-stack .book:nth-child(2){transform:rotate(-6deg)  translateY(14px);background:linear-gradient(160deg,#D9A8AE,#A86870);z-index:2}
-  .book-stack .book:nth-child(3){transform:rotate(-2deg)  translateY(-2px);background:linear-gradient(160deg,#5A2F3A,#3D1F27);z-index:5}
-  .book-stack .book:nth-child(4){transform:rotate(2deg)   translateY(-2px);background:linear-gradient(160deg,#5A2F3A,#3D1F27);z-index:5}
-  .book-stack .book:nth-child(5){transform:rotate(6deg)   translateY(14px);background:linear-gradient(160deg,#D9A8AE,#A86870);z-index:2}
-  .book-stack .book:nth-child(6){transform:rotate(10deg)  translateY(28px);background:linear-gradient(160deg,#E6C2C7,#C58892);z-index:1}
+  /* Books 1 and 2 lead at full size; Books 3 to 6 fan out behind them */
+  .book-stack .book:nth-child(1){width:31%;transform:rotate(-4deg);z-index:6}
+  .book-stack .book:nth-child(2){width:31%;margin-left:-3%;transform:rotate(1deg) translateY(6px);z-index:5}
+  .book-stack .book:nth-child(3){width:22%;margin-left:-12%;transform:rotate(4deg) translateY(14px);background:linear-gradient(160deg,#5A2F3A,#3D1F27);z-index:4}
+  .book-stack .book:nth-child(4){width:22%;margin-left:-13%;transform:rotate(7deg) translateY(22px);background:linear-gradient(160deg,#5A2F3A,#3D1F27);z-index:3}
+  .book-stack .book:nth-child(5){width:22%;margin-left:-13%;transform:rotate(10deg) translateY(32px);background:linear-gradient(160deg,#5A2F3A,#3D1F27);z-index:2}
+  .book-stack .book:nth-child(6){width:22%;margin-left:-13%;transform:rotate(13deg) translateY(44px);background:linear-gradient(160deg,#5A2F3A,#3D1F27);z-index:1}
   .book-stack .book:hover{
     transform:rotate(0deg) translateY(-30px) scale(1.08);
     z-index:10;
