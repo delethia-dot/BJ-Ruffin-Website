@@ -47,8 +47,9 @@
   .top-strip span{opacity:.75}
   .top-strip a{color:var(--rose-soft);border-bottom:1px solid rgba(230,194,199,.4);padding-bottom:1px}
   .top-strip a:hover{color:#fff;border-color:#fff}
-  .ticker{display:flex;gap:32px;overflow:hidden}
-  .ticker-track{display:flex;gap:32px;animation:tick 38s linear infinite}
+  .top-strip>span,.top-strip>a{white-space:nowrap;flex-shrink:0}
+  .ticker{display:flex;gap:32px;overflow:hidden;flex:1;min-width:0;margin:0 28px}
+  .ticker-track{display:flex;gap:32px;flex-shrink:0;white-space:nowrap;animation:tick 38s linear infinite}
   @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
   /* ─── NAV ────────────────────────────────────────────── */
@@ -1016,6 +1017,8 @@
   }
   @media(max-width:640px){
     .top-strip{padding:8px 16px;font-size:10px}
+    .top-strip>span,.top-strip>a{display:none}
+    .ticker{margin:0}
     .nav-grid{padding:14px 16px}
     .brand{font-size:22px}
     .hero{padding:48px 16px 64px}
