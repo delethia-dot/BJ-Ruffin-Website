@@ -298,7 +298,9 @@
   // Re-queries .post-card on each click so it picks up cards rendered
   // later by the GitHub-fetch loader below.
   (function(){
-    var chips = document.querySelectorAll('#blog-cats .chip');
+    var bar = document.getElementById('blog-cats');
+    if (!bar) return;
+    function chips(){ return bar.querySelectorAll('.chip'); }
     function matches(chipCat, elemCat){
       var c = (chipCat || '').toLowerCase().trim();
       if (c === 'all' || c === '') return true;
@@ -315,13 +317,37 @@
         feature.hidden = !matches(cat, feature.dataset.cat);
       }
     }
-    chips.forEach(function(chip){
-      chip.addEventListener('click', function(){
-        chips.forEach(function(c){ c.classList.remove('active'); });
-        chip.classList.add('active');
-        applyCat(chip.dataset.cat);
-      });
+    // One listener on the bar, so chips added later (below) work too.
+    bar.addEventListener('click', function(ev){
+      var chip = ev.target.closest('.chip');
+      if (!chip) return;
+      chips().forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      applyCat(chip.dataset.cat);
     });
+    // Called by the post loader with every published post's category. Any
+    // category no existing chip covers gets its own chip, so a new category
+    // used in InkSocial or the CMS appears here with no code change.
+    window.bjAddCategoryChips = function(categories){
+      var seen = {};
+      (categories || []).forEach(function(name){
+        name = (name || '').toString().trim();
+        var key = name.toLowerCase();
+        if (!name || seen[key]) return;
+        seen[key] = true;
+        var covered = Array.prototype.some.call(chips(), function(c){
+          var cc = (c.dataset.cat || '').toLowerCase();
+          return cc !== 'all' && key.indexOf(cc) !== -1;
+        });
+        if (covered) return;
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chip';
+        b.dataset.cat = key;
+        b.textContent = name;
+        bar.appendChild(b);
+      });
+    };
   })();
 </script>
 
@@ -406,6 +432,9 @@
           return new Date(b._committedAt || 0) - new Date(a._committedAt || 0);
         });
 
+        if (window.bjAddCategoryChips){
+          window.bjAddCategoryChips(published.map(function(p){ return p.category; }));
+        }
         // 1) Featured = newest published post (never changes on Load More).
         if (feature) replaceFeatured(feature, published[0]);
 

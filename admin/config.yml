@@ -20,14 +20,11 @@ collections:
     fields:
       - {label: "Title", name: "title", widget: "string"}
       - {label: "Date", name: "date", widget: "datetime"}
-      - label: "Category"
-        name: "category"
-        widget: "select"
-        options:
-          - "Sweet and Clean Romance Spotlight"
-          - "Tropes We Love"
-          - "Behind the Scenes"
-          - "Writing Process"
+      # Free text so a new category needs no code change. The blog page adds a
+      # filter chip for any category a published post uses. Current ones:
+      # Sweet and Clean Romance Spotlight, Tropes We Love, Behind the Scenes,
+      # Writing Process. InkSocial keeps the pick list (Content Preferences).
+      - {label: "Category", name: "category", widget: "string", required: false, hint: "e.g. Behind the Scenes, Tropes We Love, Writing Process, Sweet and Clean Romance Spotlight"}
       - {label: "Draft", name: "draft", widget: "boolean", default: true}
       - {label: "Featured Image", name: "featured_image", widget: "image", required: false}
       - {label: "Body", name: "body", widget: "markdown"}
