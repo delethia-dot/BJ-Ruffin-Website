@@ -793,16 +793,21 @@
     align-items:center;
   }
   .boxset-art{
-    width:64px;height:64px;
-    border-radius:4px;
-    background:linear-gradient(135deg,var(--plum),var(--rose));
-    display:flex;align-items:center;justify-content:center;
-    font-family:var(--serif);font-style:italic;color:var(--paper);
-    font-size:24px;
+    display:block;width:96px;aspect-ratio:5/8;
+    border-radius:3px;overflow:hidden;
+    box-shadow:0 14px 32px -14px rgba(90,47,58,.45);
+    transition:transform .3s;
+  }
+  .boxset-art:hover{transform:translateY(-3px)}
+  .boxset-art img{width:100%;height:100%;object-fit:cover;display:block}
+  .boxset p.boxset-gift{
+    font-family:var(--serif);font-style:italic;
+    font-size:16px;letter-spacing:0;text-transform:none;
+    color:var(--plum);margin-top:10px;
   }
   .boxset h4{
     font-family:var(--serif);
-    font-size:22px;
+    font-size:24px;
     font-weight:400;
     color:var(--ink);
     margin-bottom:4px;
@@ -814,7 +819,7 @@
     text-transform:uppercase;
     color:var(--ink-faint);
   }
-  .boxset-actions{display:flex;gap:10px}
+  .boxset-actions{display:flex;gap:10px;flex-wrap:wrap}
 
   /* ─── CAPTURE CARDS ──────────────────────────────────── */
   .capture{
@@ -1356,6 +1361,7 @@
         <p>Six books. One unforgettable family. A love story worth every page. Warm, hopeful, clean romance — start with Book One.</p>
         <div class="row-actions">
           <a href="https://www.amazon.com/dp/B0CWC62M5Z" class="btn btn-primary">Start with Book One <span class="arrow">→</span></a>
+          <a href="#boxset" class="btn btn-ghost">Get the Complete Box Set <span class="arrow">→</span></a>
         </div>
       </div>
     </div>
@@ -1382,14 +1388,17 @@
       <a href="https://www.amazon.com/dp/B0DGFG6VSP" class="ab"><div class="ab-cover"><img src="/images/covers/ll-book6.jpg" alt="Love and Legacy Book 6" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></div><div class="ab-meta">Book 06</div><div class="ab-title">Maple in Bloom</div></a>
     </div>
 
-    <div class="boxset">
-      <div class="boxset-art">L&amp;L</div>
+    <div class="boxset" id="boxset">
+      <a href="https://www.amazon.com/dp/B0HW2MJSKK" class="boxset-art" aria-label="Love and Legacy Complete Box Set in paperback on Amazon"><img src="/images/covers/ll-boxset-3d.jpg" alt="Love and Legacy: Saving Maple Grove Inn, Books 1 through 6, the complete box set by BJ Ruffin" loading="lazy"></a>
       <div>
-        <h4>Love &amp; Legacy · Complete Box Set</h4>
-        <p>All six books · The complete saga · Coming soon</p>
+        <h4>Love &amp; Legacy · The Complete Box Set</h4>
+        <p>All six books in one collection. Choose paperback or Kindle.</p>
+        <!-- HOLIDAY LINE: seasonal, remove after the holidays -->
+        <p class="boxset-gift">A cozy Vermont gift for the romance reader on your list.</p>
       </div>
       <div class="boxset-actions">
-        <a href="/#newsletter" class="btn btn-primary">Get Notified</a>
+        <a href="https://www.amazon.com/dp/B0HW2MJSKK" class="btn btn-primary">Paperback <span class="arrow">→</span></a>
+        <a href="https://www.amazon.com/dp/B0HVX5WK5V" class="btn btn-ghost">Kindle <span class="arrow">→</span></a>
       </div>
     </div>
   </div>
