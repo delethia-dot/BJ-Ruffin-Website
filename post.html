@@ -258,7 +258,9 @@
       var bodyHtml = '';
       try {
         marked.use({ mangle: false, headerIds: false });
-        bodyHtml = marked.parse(p.body || '');
+        // Plain spaces: non-breaking ones stop lines wrapping (2026-12-17).
+        var bodySrc = String(p.body || '').replace(/&nbsp;|\u00a0/g, ' ');
+        bodyHtml = marked.parse(bodySrc);
       } catch(e){
         bodyHtml = '<p>' + escapeHtml(p.body || '') + '</p>';
       }
