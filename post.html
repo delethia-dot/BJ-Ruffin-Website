@@ -19,11 +19,11 @@
 
   .post-cover{max-width:980px;margin:32px auto 48px;padding:0 32px}
   /* Featured image: scales down proportionally to fit the container,
-     capped at 500px tall, never cropped, centered horizontally.
+     capped at 820px tall (or 85% of the screen height), never cropped, centered horizontally.
      width:auto + max-width:100% keeps natural width but prevents
      overflow. object-fit:contain is a safeguard if a height is
      ever applied — the image is letterboxed rather than cropped. */
-  .post-cover img{display:block;width:auto;max-width:100%;max-height:500px;object-fit:contain;margin:0 auto;border-radius:3px;box-shadow:0 30px 80px -30px rgba(90,47,58,.25)}
+  .post-cover img{display:block;width:auto;max-width:100%;max-height:min(820px,85vh);object-fit:contain;margin:0 auto;border-radius:3px;box-shadow:0 30px 80px -30px rgba(90,47,58,.25)}
 
   .post-body{max-width:680px;margin:0 auto;padding:0 32px 96px;font-family:var(--serif);font-size:19px;line-height:1.7;color:var(--ink);text-wrap:pretty}
   .post-body > :first-child{margin-top:0}
@@ -312,7 +312,10 @@
 
     function formatDate(d){
       if (!d) return '';
-      var date = new Date(d);
+      // A plain YYYY-MM-DD is a calendar day: read it as local time, not
+      // midnight UTC (which shows the day before in US time zones).
+      var ymd = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d).trim());
+      var date = ymd ? new Date(+ymd[1], +ymd[2] - 1, +ymd[3]) : new Date(d);
       if (isNaN(date.getTime())) return '';
       return date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
     }
