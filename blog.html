@@ -605,6 +605,11 @@
 
     function excerptFrom(body, max){
       if (!body) return '';
+      // Posts written in InkSocial are HTML: take the text and decode entities
+      // (2026-12-17: the card showed raw <p> and &nbsp; codes).
+      if (/<[a-z][^>]*>/i.test(body) || /&[a-z#0-9]+;/i.test(body)){
+        try { body = new DOMParser().parseFromString(body.replace(/<\/(p|h[1-6]|li)>/gi, '</$1> '), 'text/html').body.textContent || ''; } catch(e){}
+      }
       var txt = body
         .replace(/^---[\s\S]*?---\s*/, '')
         .replace(/^#+\s+/gm, '')
